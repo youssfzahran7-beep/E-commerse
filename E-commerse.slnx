@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Application/Application.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="E-commerse/Web.csproj" />
+  <Project Path="Infrastructur/Infrastructur.csproj" Id="9fe373a1-67c6-4622-8b1a-5b1c1e2722cc" />
+</Solution>

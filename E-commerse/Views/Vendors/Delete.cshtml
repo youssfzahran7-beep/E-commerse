@@ -1,0 +1,18 @@
+@model Domain.Entities.Vendor
+@{ ViewData["Title"] = "Delete Vendor"; }
+<div class="container mt-4" style="max-width:500px;">
+    <div class="card shadow-sm border-danger border-2">
+        <div class="card-header bg-danger text-white"><h2 class="h5 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Delete Vendor</h2></div>
+        <div class="card-body">
+            <p class="text-muted mb-4">Delete vendor <strong>@Model.StoreName</strong>?</p>
+            <form asp-action="Delete" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger w-100"><i class="bi bi-trash me-1"></i>Yes, Delete</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary w-100">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

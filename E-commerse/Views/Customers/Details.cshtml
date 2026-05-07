@@ -1,0 +1,25 @@
+@model Domain.Entities.Customer
+@{ ViewData["Title"] = "Customer Details"; }
+<div class="container mt-4" style="max-width:600px;">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white"><h2 class="h5 mb-0"><i class="bi bi-person me-2"></i>Customer Details</h2></div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">Name</dt><dd class="col-sm-8 fw-semibold">@Model.User?.FirstName @Model.User?.LastName</dd>
+                <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@Model.User?.Email</dd>
+                <dt class="col-sm-4">Phone</dt><dd class="col-sm-8">@Model.PhoneNumber</dd>
+                <dt class="col-sm-4">Address</dt><dd class="col-sm-8">@Model.Address</dd>
+                <dt class="col-sm-4">Cart</dt>
+                <dd class="col-sm-8">
+                    @if (Model.Cart != null)
+                    { <a asp-controller="Carts" asp-action="Details" asp-route-id="@Model.Cart.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-cart me-1"></i>View Cart</a> }
+                    else { <span class="text-muted">No cart</span> }
+                </dd>
+            </dl>
+            <div class="d-flex gap-2 mt-3">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning"><i class="bi bi-pencil me-1"></i>Edit</a>
+                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+            </div>
+        </div>
+    </div>
+</div>
